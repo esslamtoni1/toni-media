@@ -59,11 +59,28 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .chips{text-align:center}
 .badge2{background:var(--navy);color:var(--gold-bright);border-radius:999px;padding:2px 10px;font-size:12px;vertical-align:middle}
 .srclink{margin-top:8px}.srclink a{color:var(--navy);font-weight:700}
+
+.authbar{position:absolute;top:16px;left:16px}
+.authbar button{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:9px 18px;font-size:14px;box-shadow:0 4px 14px rgba(11,31,58,.08)}
+header{position:relative}
+.modal{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(11,31,58,.55);z-index:50;padding:18px;overflow:auto}
+.modal.open{display:block}
+.modal-box{background:#fff;max-width:420px;margin:8vh auto;border-radius:18px;padding:24px;text-align:right}
+.modal-box h2{border:0;padding:0;text-align:center}
+.modal-box input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:16px;margin:6px 0 12px}
+.modal-box label{font-weight:700;font-size:14px}
+.modal-box .btn{width:100%}
+.auth-msg{font-size:14px;line-height:1.8;margin-top:10px;color:#8a1f1f}
+.auth-msg.ok{color:#1d6b35}
+.auth-links{text-align:center;margin-top:14px;font-size:14px}
+.auth-links a{color:var(--navy);font-weight:700;cursor:pointer;text-decoration:underline}
+.hist-item{background:#faf7ef;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;line-height:1.8}
 @media(max-width:560px){main{padding-top:4vh}.ask label{font-size:26px}}
 </style>
 </head>
 <body>
 <header>
+  <div class="authbar"><button id="authBtn" type="button">تسجيل الدخول</button></div>
   <h1 class="logo">محاميك<span>.</span></h1>
   <p class="tag">مساعد قانوني مصري بإجابات موثقة بالمادة والحكم والمصدر</p>
   
@@ -86,6 +103,30 @@ textarea:focus{outline:none;border-color:var(--gold)}
   </section>
 
 </main>
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <h2 id="authTitle">تسجيل الدخول</h2>
+    <div id="nameRow" class="hidden"><label for="authName">الاسم</label><input id="authName" type="text" autocomplete="name" placeholder="اسمك"></div>
+    <label for="authEmail">البريد الإلكتروني</label>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr">
+    <label for="authPass">كلمة المرور</label>
+    <input id="authPass" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل" dir="ltr">
+    <button class="btn" id="authSubmit" type="button">دخول</button>
+    <div class="auth-msg" id="authMsg"></div>
+    <div class="auth-links">
+      <a id="authToggle">معندكش حساب؟ إنشاء حساب جديد</a><br>
+      <a id="authReset">نسيت كلمة المرور؟</a> · <a id="authClose">إغلاق</a>
+    </div>
+    <div id="accountBox" class="hidden">
+      <h2>حسابي</h2>
+      <p class="sum" id="accountInfo"></p>
+      <h2>أسئلتي السابقة</h2>
+      <div id="history"></div>
+      <button class="btn" id="authLogout" type="button">تسجيل الخروج</button>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div>محاميك — مساعدة قانونية أولية استرشادية، وليست استشارة قانونية. راجع النصوص الرسمية ومحاميك قبل أي إجراء.</div>
   <div>المصادر: الجريدة الرسمية ونصوص القوانين، وأحكام محكمة النقض والمحكمة الدستورية العليا (sccourt.gov.eg) — كل حكم برابط مصدره. آخر مراجعة: ديسمبر 2026.</div>
@@ -390,6 +431,86 @@ EXAMPLES.forEach(function(e){
   c.onclick=function(){document.getElementById("q").value=e;ask();};
   chips.appendChild(c);
 });
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+(function(){
+var firebaseConfig = {
+  apiKey: "AIzaSyB6R8AnesEXPG6xsLT3SPMDa1oBn7A2k4c",
+  authDomain: "ayez-sanayiey.firebaseapp.com",
+  projectId: "ayez-sanayiey",
+  storageBucket: "ayez-sanayiey.firebasestorage.app",
+  messagingSenderId: "1098138727446",
+  appId: "1:1098138727446:web:0b89df8c50dad487143137"
+};
+try{firebase.initializeApp(firebaseConfig);}catch(e){}
+var auth=null; try{auth=firebase.auth();}catch(e){}
+var mode='login', user=null;
+var $=function(id){return document.getElementById(id)};
+function msg(t,ok){var m=$('authMsg');m.textContent=t||'';m.className='auth-msg'+(ok?' ok':'');}
+function setMode(m){mode=m;$('authTitle').textContent=m==='login'?'تسجيل الدخول':'إنشاء حساب جديد';$('authSubmit').textContent=m==='login'?'دخول':'إنشاء الحساب';$('nameRow').className=m==='login'?'hidden':'';$('authToggle').textContent=m==='login'?'معندكش حساب؟ إنشاء حساب جديد':'عندك حساب؟ تسجيل الدخول';msg('');}
+function open(){ $('authModal').className='modal open'; renderAccount(); }
+function close(){ $('authModal').className='modal'; }
+function histKey(){return user?('mohamik-hist-'+user.uid):null;}
+function saveHist(q){var k=histKey();if(!k||!q)return;try{var h=JSON.parse(localStorage.getItem(k)||'[]');if(h[0]!==q)h.unshift(q);localStorage.setItem(k,JSON.stringify(h.slice(0,20)));}catch(e){}}
+function renderAccount(){
+  var logged=!!user;
+  $('accountBox').className=logged?'':'hidden';
+  ['authTitle','authSubmit'].forEach(function(id){$(id).style.display=logged?'none':'';});
+  document.querySelectorAll('#authModal input,#authModal label').forEach(function(el){el.style.display=logged?'none':'';});
+  if(logged){
+    $('accountInfo').textContent=(user.displayName?user.displayName+' — ':'')+user.email;
+    var h=[];try{h=JSON.parse(localStorage.getItem(histKey())||'[]');}catch(e){}
+    $('history').innerHTML=h.length?'':'<p class="sum">لسه مفيش أسئلة محفوظة في حسابك.</p>';
+    h.forEach(function(q){var d=document.createElement('div');d.className='hist-item';d.textContent=q;d.onclick=function(){close();document.getElementById('q').value=q;document.getElementById('go').click();};$('history').appendChild(d);});
+  }
+}
+function errText(e){
+  var c=(e&&e.code)||'';
+  if(c.indexOf('email-already-in-use')>-1)return 'الإيميل ده مسجل قبل كده، سجل دخول.';
+  if(c.indexOf('invalid-credential')>-1||c.indexOf('wrong-password')>-1||c.indexOf('user-not-found')>-1)return 'الإيميل أو كلمة المرور غلط.';
+  if(c.indexOf('weak-password')>-1)return 'كلمة المرور قصيرة، 6 أحرف على الأقل.';
+  if(c.indexOf('invalid-email')>-1)return 'اكتب بريد إلكتروني صحيح.';
+  if(c.indexOf('operation-not-allowed')>-1)return 'تسجيل الدخول بالإيميل لسه مش مفعّل من الإدارة، جرب بعدين.';
+  if(c.indexOf('too-many-requests')>-1)return 'محاولات كتير، استنى شوية وجرب تاني.';
+  return 'حصلت مشكلة، جرب تاني.';
+}
+$('authBtn').onclick=open;
+$('authClose').onclick=close;
+$('authModal').onclick=function(e){if(e.target===this)close();};
+$('authToggle').onclick=function(){setMode(mode==='login'?'signup':'login');};
+$('authReset').onclick=function(){
+  var em=$('authEmail').value.trim();if(!em){msg('اكتب إيميلك الأول وبعدين اضغط نسيت كلمة المرور.');return;}
+  if(!auth){msg('خدمة الحساب مش متاحة دلوقتي.');return;}
+  auth.sendPasswordResetEmail(em).then(function(){msg('بعتنا رابط تغيير كلمة المرور على إيميلك.',true);}).catch(function(e){msg(errText(e));});
+};
+$('authSubmit').onclick=function(){
+  if(!auth){msg('خدمة الحساب مش متاحة دلوقتي.');return;}
+  var em=$('authEmail').value.trim(), pw=$('authPass').value;
+  if(!em||!pw){msg('اكتب الإيميل وكلمة المرور.');return;}
+  $('authSubmit').disabled=true;
+  var done=function(){$('authSubmit').disabled=false;};
+  if(mode==='signup'){
+    auth.createUserWithEmailAndPassword(em,pw).then(function(cr){
+      var name=$('authName').value.trim();
+      return name?cr.user.updateProfile({displayName:name}):null;
+    }).then(function(){done();msg('حسابك اتعمل، أهلاً بيك في محاميك.',true);renderAccount();}).catch(function(e){done();msg(errText(e));});
+  }else{
+    auth.signInWithEmailAndPassword(em,pw).then(function(){done();msg('تم تسجيل الدخول.',true);renderAccount();}).catch(function(e){done();msg(errText(e));});
+  }
+};
+$('authLogout').onclick=function(){if(auth)auth.signOut().then(function(){close();});};
+var goBtn=document.getElementById('go');
+if(goBtn){var old=goBtn.onclick;goBtn.onclick=function(){saveHist(document.getElementById('q').value.trim());if(old)old();};}
+if(auth)auth.onAuthStateChanged(function(u){
+  user=(u&&!u.isAnonymous)?u:null;
+  $('authBtn').textContent=user?('حسابي: '+(user.displayName||user.email)):'تسجيل الدخول';
+  renderAccount();
+});
+setMode('login');
+})();
 </script>
 <!-- Toni Media visitor counter: Abacus (free, no signup). Read: https://abacus.jasoncameron.dev/get/toni-media-esslamtoni1/mohamik -->
 <div id="tm-visits" dir="rtl" style="text-align:center;font-size:13px;opacity:.75;padding:12px 8px;font-family:inherit"></div>
