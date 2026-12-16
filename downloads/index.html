@@ -109,5 +109,16 @@ a{color:#8a5d00}
 <div class="ad">مساحة إعلانية</div>
 <div class="sig">Toni Media</div>
 </div>
+<!-- Toni Media visitor counter: Abacus (free, no signup). Read: https://abacus.jasoncameron.dev/get/toni-media-esslamtoni1/downloads -->
+<div id="tm-visits" dir="rtl" style="text-align:center;font-size:13px;opacity:.75;padding:12px 8px;font-family:inherit"></div>
+<script>
+(function(){var KEY='downloads',NS='toni-media-esslamtoni1';
+function req(a,k,cb){try{var x=new XMLHttpRequest();x.open('GET','https://abacus.jasoncameron.dev/'+a+'/'+NS+'/'+k,true);x.onreadystatechange=function(){if(x.readyState===4){try{var v=JSON.parse(x.responseText).value;if(v!=null&&cb)cb(v)}catch(e){}}};x.send()}catch(e){}}
+var seen=false;try{seen=sessionStorage.getItem('tmv-'+KEY)==='1'}catch(e){}
+var day;try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){day=new Date().toISOString().slice(0,10)}
+req(seen?'get':'hit',KEY,function(v){var el=document.getElementById('tm-visits');if(el)el.textContent='\uD83D\uDC41 \u0632\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0635\u0641\u062D\u0629: '+Number(v).toLocaleString('ar-EG');try{sessionStorage.setItem('tmv-'+KEY,'1')}catch(e){}});
+if(!seen)req('hit',KEY+'-'+day,null);
+})();
+</script>
 </body>
 </html>
