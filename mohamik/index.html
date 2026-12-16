@@ -38,8 +38,6 @@ h2{font-size:21px;color:var(--navy);border-right:4px solid var(--gold);padding-r
 .txt{background:#faf7ef;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;line-height:1.9;font-size:15px}
 .answer .sum{font-size:17px}
 .none{background:#fdf3e3;border:1px solid #ecd9ae;border-radius:14px;padding:16px;line-height:1.9}
-.lib-item{cursor:pointer}
-.lib-item:active{background:#faf7ef}
 footer{text-align:center;padding:26px 16px 34px;color:var(--muted);font-size:14px;line-height:1.9}
 .signature{font-family:"Great Vibes",cursive;color:var(--gold);font-weight:400;line-height:1.1;direction:ltr;display:inline-block;font-size:40px}
 .hidden{display:none}
@@ -61,7 +59,6 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .chips{text-align:center}
 .badge2{background:var(--navy);color:var(--gold-bright);border-radius:999px;padding:2px 10px;font-size:12px;vertical-align:middle}
 .srclink{margin-top:8px}.srclink a{color:var(--navy);font-weight:700}
-details.lib{margin-top:36px}details.lib summary{cursor:pointer;font-weight:900;color:var(--navy);font-size:19px;text-align:center}
 @media(max-width:560px){main{padding-top:4vh}.ask label{font-size:26px}}
 </style>
 </head>
@@ -88,11 +85,6 @@ details.lib{margin-top:36px}details.lib summary{cursor:pointer;font-weight:900;c
     <div id="answer"></div>
   </section>
 
-  <details class="lib">
-    <summary>تصفح مكتبة المواد والأحكام</summary>
-    <div class="chips" id="filters" style="margin-top:14px"></div>
-    <div id="library"></div>
-  </details>
 </main>
 <footer>
   <div>محاميك — مساعدة قانونية أولية استرشادية، وليست استشارة قانونية. راجع النصوص الرسمية ومحاميك قبل أي إجراء.</div>
@@ -398,23 +390,6 @@ EXAMPLES.forEach(function(e){
   c.onclick=function(){document.getElementById("q").value=e;ask();};
   chips.appendChild(c);
 });
-var lib=document.getElementById("library");
-function renderLib(filter){
-  lib.innerHTML="";
-  DATA.filter(function(d){return filter==="الكل"||(filter==="أحكام نقض"&&d.type==="حكم نقض")||(filter==="أحكام دستورية"&&d.type==="حكم دستورية")||(filter==="مراجع ومصادر"&&d.type==="مرجع")||(d.cat||"إيجارات")===filter}).forEach(function(d){
-    var div=document.createElement("div");div.className="card lib-item";
-    div.innerHTML="<h3>"+d.title+"</h3><div class='src'>"+(d.cat||"إيجارات")+" · "+d.law+" — "+d.art+"</div><p class='sum'>"+d.sum+"</p>";
-    div.onclick=function(){document.getElementById("q").value=d.title;ask();};
-    lib.appendChild(div);
-  });
-}
-var filters=document.getElementById("filters");
-["الكل","أحكام نقض","أحكام دستورية","مراجع ومصادر","إيجارات","عمل","أحوال شخصية","جنائي","مدني","تأمينات","تجاري","ضرائب","إجراءات","إداري"].forEach(function(f){
-  var c=document.createElement("span");c.className="chip";c.textContent=f==="الكل"?"كل المواد":f;
-  c.onclick=function(){renderLib(f);};
-  filters.appendChild(c);
-});
-renderLib("الكل");
 </script>
 <!-- Toni Media visitor counter: Abacus (free, no signup). Read: https://abacus.jasoncameron.dev/get/toni-media-esslamtoni1/mohamik -->
 <div id="tm-visits" dir="rtl" style="text-align:center;font-size:13px;opacity:.75;padding:12px 8px;font-family:inherit"></div>
