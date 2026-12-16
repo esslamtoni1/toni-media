@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاميك | مساعد قانوني مصري — الإيجارات</title>
+<meta name="description" content="محاميك: ابحث في قوانين الإيجار المصرية واسأل بالمادة والمصدر. إجابات استرشادية موثقة من نصوص القانون.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--gold:#c9a227;--gold-bright:#e8c766;--bg:#f6f3ec;--card:#fff;--ink:#1c2430;--muted:#5c6675;--line:#e3dcc9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:28px 16px 34px;text-align:center}
+.logo{font-size:44px;font-weight:900;margin:0}
+.logo span{color:var(--gold-bright)}
+.tag{margin:6px 0 0;color:#cfd9ea;font-size:16px}
+.badge{display:inline-block;margin-top:12px;border:1px solid var(--gold);color:var(--gold-bright);border-radius:20px;padding:3px 14px;font-size:13px}
+main{max-width:820px;margin:0 auto;padding:0 14px 40px}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:-20px;box-shadow:0 8px 24px rgba(11,31,58,.12)}
+.ask label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:16px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer;border-radius:10px;border:0;padding:12px 22px;font-size:16px;font-weight:700}
+.btn{background:var(--navy);color:#fff}
+.btn:active{background:var(--navy2)}
+.btn-gold{background:var(--gold);color:#231a00}
+.chips{margin-top:14px}
+.chip{display:inline-block;background:#efe8d3;border:1px solid var(--line);border-radius:18px;padding:6px 13px;margin:0 0 8px 6px;font-size:14px;cursor:pointer}
+.chip:active{background:#e4d7ae}
+.warn{font-size:13px;color:var(--muted);margin-top:10px}
+section{margin-top:26px}
+h2{font-size:21px;color:var(--navy);border-right:4px solid var(--gold);padding-right:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.src{color:var(--gold);font-weight:700;font-size:14px}
+.sum{margin:8px 0;line-height:1.9}
+.txt{background:#faf7ef;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;line-height:1.9;font-size:15px}
+.answer .sum{font-size:17px}
+.none{background:#fdf3e3;border:1px solid #ecd9ae;border-radius:14px;padding:16px;line-height:1.9}
+.lib-item{cursor:pointer}
+.lib-item:active{background:#faf7ef}
+footer{text-align:center;padding:26px 16px 34px;color:var(--muted);font-size:14px;line-height:1.9}
+.signature{font-family:"Great Vibes",cursive;color:var(--gold);font-weight:400;line-height:1.1;direction:ltr;display:inline-block;font-size:40px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="logo">محاميك<span>.</span></h1>
+  <p class="tag">ابحث في القانون المصري واسأل بالمادة والمصدر</p>
+  <span class="badge">النسخة الأولى — قوانين الإيجارات</span>
+</header>
+<main>
+  <div class="ask">
+    <label for="q">اكتب سؤالك القانوني عن الإيجار</label>
+    <textarea id="q" placeholder="مثال: عقدي إيجار قديم سكني، الإيجار هيبقى كام وامتى العقد ينتهي؟"></textarea>
+    <div class="row">
+      <button class="btn" id="go">اسأل محاميك</button>
+      <button class="btn-gold hidden" id="copy">نسخ الإجابة</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="warn">من غير أسماء أو أرقام قومية أو بيانات شخصية. الإجابة استرشادية من نصوص القانون ولا تغني عن مراجعة محامٍ.</p>
+  </div>
+
+  <section id="result" class="hidden">
+    <h2>الإجابة بالمصدر</h2>
+    <div id="answer"></div>
+  </section>
+
+  <section>
+    <h2>مكتبة مواد الإيجارات</h2>
+    <div id="library"></div>
+  </section>
+</main>
+<footer>
+  <div>محاميك — مساعدة قانونية أولية استرشادية، وليست استشارة قانونية. راجع النصوص الرسمية ومحاميك قبل أي إجراء.</div>
+  <div class="signature">Toni Media</div>
+</footer>
+
+<script>
+var DATA=[
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 1",title:"على مين يسري القانون؟",sum:"يسري على الأماكن المؤجرة للسكنى، والأماكن المؤجرة لأشخاص طبيعيين لغير السكنى، الخاضعة لقانوني 49 لسنة 1977 و136 لسنة 1981.",txt:"تسرى أحكام هذا القانون على الأماكن المؤجرة لغرض السكنى والأماكن المؤجرة للأشخاص الطبيعية لغير غرض السكني وفقاً لأحكام القانونين رقمي 49 لسنة 1977 و136 لسنة 1981.",kw:"يسري نطاق قديم سكني غير سكني طبيعي 49 136"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 2",title:"امتى ينتهي عقد الإيجار القديم؟",sum:"السكني ينتهي بعد 7 سنوات من العمل بالقانون (من 5 أغسطس 2025، أي أغسطس 2032)، وغير السكني للأشخاص الطبيعيين بعد 5 سنوات (أغسطس 2030)، ما لم يتفق الطرفان على الإنهاء قبل كده.",txt:"تنتهى عقود إيجار الأماكن الخاضعة لأحكام هذا القانون لغرض السكني بانتهاء 7 سنوات من تاريخ العمل به، وتنتهى عقود إيجار الأماكن للأشخاص الطبيعية لغير غرض السكني بانتهاء مدة خمس سنوات من تاريخ العمل به، وذلك كله ما لم يتم التراضي على الإنهاء قبل ذلك.",kw:"انتهاء مدة سبع سنوات خمس سنوات 2032 2030 اخلاء طرد قديم فترة انتقالية"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 3",title:"لجان الحصر وتقسيم المناطق",sum:"لجان بكل محافظة تقسم مناطق السكني القديم إلى متميزة ومتوسطة واقتصادية حسب الموقع ومستوى البناء والمرافق والطرق والقيمة الإيجارية الضريبية، وقرار المحافظ يتنشر في الوقائع المصرية.",txt:"تشكل بقرار من المحافظ المختص لجان حصر في نطاق كل محافظة تختص بتقسيم المناطق التى بها أماكن مؤجرة لغرض السكني إلى مناطق متميزة، متوسطة، اقتصادية.",kw:"لجان حصر مناطق متميزة متوسطة اقتصادية محافظ تصنيف"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 4",title:"الإيجار الجديد للسكني القديم كام؟",sum:"المتميزة: 20 مثل الإيجار الحالي بحد أدنى 1000 جنيه. المتوسطة: 10 أمثال بحد أدنى 400 جنيه. الاقتصادية: 10 أمثال بحد أدنى 250 جنيه. ولحد انتهاء لجان الحصر يتدفع 250 جنيه شهريًا ثم تسوى الفروق أقساطًا.",txt:"تكون القيمة الإيجارية القانونية للأماكن المؤجرة لغرض السكني بالمناطق المتميزة بواقع عشرين مثل القيمة الإيجارية القانونية السارية وبحد أدنى ألف جنيه، وبواقع عشرة أمثال للمتوسطة والاقتصادية وبحد أدنى 400 جنيه للمتوسطة و250 جنيهًا للاقتصادية.",kw:"اجرة ايجار كام زيادة عشرين عشرة امثال حد ادنى 1000 400 250 سكني"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 5",title:"إيجار المحلات وغير السكني القديم",sum:"الأماكن المؤجرة لأشخاص طبيعيين لغير السكنى (محل، مكتب، عيادة) إيجارها القانوني 5 أمثال القيمة السارية.",txt:"تكون القيمة الإيجارية القانونية للأماكن المؤجرة للأشخاص الطبيعية لغير غرض السكني خمسة أمثال القيمة الإيجارية القانونية السارية.",kw:"محل تجاري غير سكني خمسة امثال مكتب عيادة اجرة"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 6",title:"الزيادة السنوية 15%",sum:"القيمة الإيجارية المحددة بالمادتين 4 و5 بتزيد سنويًا بصفة دورية بنسبة 15%.",txt:"تزاد القيمة الإيجارية المحددة وفقاً للمادتين (4)، (5) من هذا القانون سنويا بصفة دورية بنسبة (15٪).",kw:"زيادة سنوية 15 بالمئة كل سنة"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 7",title:"الإخلاء قبل انتهاء المدة",sum:"المستأجر يخلي في نهاية المدة، أو قبلها في حالتين: ترك المكان مغلقًا أكثر من سنة دون مبرر، أو امتلاكه وحدة أخرى قابلة للاستخدام في نفس الغرض. وعند الامتناع يطلب المالك أمر طرد من قاضي الأمور الوقتية، مع بقاء أسباب إخلاء المادة 18 من قانون 136 لسنة 1981.",txt:"يلتزم المستأجر أو من امتد إليه عقد الإيجار بإخلاء المكان ورده إلى المالك في نهاية المدة، أو إذا ثبت ترك المكان مغلقًا لمدة تزيد على سنة دون مبرر، أو ثبت امتلاكه وحدة قابلة للاستخدام في ذات الغرض.",kw:"اخلاء طرد مغلق سنة امتلاك وحدة بديلة قاضي امور وقتية قبل المدة"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 8",title:"حق المستأجر في وحدة بديلة من الدولة",sum:"كل مستأجر أو من امتد إليه العقد له قبل انتهاء المدة طلب تخصيص وحدة سكنية أو غير سكنية إيجارًا أو تمليكًا من وحدات الدولة، بإقرار إخلاء وتسليم العين فور التخصيص والاستلام.",txt:"لكل مستأجر أو من امتد إليه عقد الإيجار أحقية في طلب تخصيص وحدة سكنية أو غير سكنية، إيجارًا أو تمليكًا، من الوحدات المتاحة لدى الدولة، بطلب يرفق به إقرار بإخلاء العين المؤجرة وتسليمها فور صدور قرار التخصيص واستلام الوحدة.",kw:"وحدة بديلة دولة تخصيص سكن بديل طلب"},
+{law:"قانون 164 لسنة 2025 (الإيجار القديم)",art:"المادة 9 و10",title:"إلغاء القوانين القديمة وبدء العمل",sum:"بعد 7 سنوات من العمل بالقانون تتلغي قوانين 49 لسنة 1977 و136 لسنة 1981 والمادة 29 من قانون 6 لسنة 1997. القانون نشر 4 أغسطس 2025 ويعمل به من اليوم التالي.",txt:"يُعمل بهذا القانون اعتبارًا من اليوم التالي لنشره في الجريدة الرسمية (5 أغسطس 2025)، وتُلغى القوانين القديمة بعد مرور سبع سنوات من تاريخ العمل به.",kw:"الغاء نشر جريدة رسمية بدء سريان"},
+{law:"قانون 4 لسنة 1996 (الإيجار الجديد)",art:"المادة الأولى",title:"العقود اللي ما يسريش عليها الإيجار القديم",sum:"قوانين الإيجار القديم لا تسري على الأماكن التي لم يسبق تأجيرها، ولا التي انتهت عقودها دون حق بقاء لأحد فيها — ودي عقود القانون الجديد.",txt:"لا تسرى أحكام القانونين رقمي 49 لسنة 1977 و136 لسنة 1981 على الأماكن التى لم يسبق تأجيرها، ولا على الأماكن التى انتهت عقود إيجارها قبل العمل بهذا القانون أو تنتهى بعده دون أن يكون لأحد حق البقاء فيها.",kw:"جديد 1996 لم يسبق تأجيرها خاضع قانون مدني"},
+{law:"قانون 4 لسنة 1996 (الإيجار الجديد)",art:"المادة الثانية",title:"القانون المدني يحكم الإيجار الجديد",sum:"تطبق أحكام القانون المدني على تأجير هذه الأماكن خالية أو مفروشة، والمحررات الموثقة بحضور الطرفين لها قوة السند التنفيذي.",txt:"تطبق أحكام القانون المدنى فى شأن تأجير الأماكن المنصوص عليها فى المادة الأولى خالية أو مفروشة، ويكون للمحررات المثبتة لهذه العلاقة الإيجارية قوة السند التنفيذي بعد توثيقها بحضور أطرافها.",kw:"مفروش خالية سند تنفيذي توثيق شهر عقاري مدني"},
+{law:"قانون 4 لسنة 1996 معدّلًا بقانون 165 لسنة 2025",art:"المادة الثانية مكررًا",title:"طرد المستأجر الجديد بعد انتهاء المدة",sum:"المستأجر ملزم بإخلاء المكان في نهاية مدة العقد، ولو امتنع يقدر المالك يطلب من قاضي الأمور الوقتية أمرًا بطرده، دون إخلال بالتعويض، وللمستأجر رفع دعوى موضوعية دون وقف أمر الطرد.",txt:"يلتزم المستأجر بإخلاء المكان المؤجر ورده إلى المالك في نهاية المدة المبينة في عقد الإيجار، وفى حال الامتناع يكون للمالك أن يطلب من قاضي الأمور الوقتية إصدار أمر بطرد الممتنع عن الإخلاء.",kw:"طرد انتهاء مدة جديد امتناع قاضي وقتية اخلاء"},
+{law:"القانون المدني",art:"المادة 563",title:"العقد من غير مدة محددة (مشاهرة)",sum:"لو العقد من غير مدة أو تعذر إثباتها، يعتبر منعقدًا لفترة دفع الأجرة، وينتهي بانقضائها بتنبيه بالإخلاء في المواعيد القانونية: قبل نصف الفترة الأخير لو الفترة أقل من شهرين، وقبل شهر لو شهرين أو أكثر.",txt:"إذا عقد الإيجار دون اتفاق على مدة أو لمدة غير معينة أو تعذر إثبات المدة المدعاة، اعتبر الإيجار منعقدا للفترة المعينة لدفع الأجرة وينتهي بانقضاء هذه الفترة بناء على طلب أحد المتعاقدين إذا نبه على الآخر بالإخلاء في المواعيد المبينة.",kw:"مشاهرة مدة غير محددة تنبيه اخلاء شهر"},
+{law:"القانون المدني",art:"المادة 598",title:"انتهاء العقد بانتهاء مدته",sum:"الإيجار الجديد ينتهي بانتهاء المدة المعينة في العقد دون حاجة لتنبيه بالإخلاء.",txt:"ينتهي الإيجار بانتهاء المدة المعينة فى العقد دون حاجة إلى تنبيه بالإخلاء.",kw:"انتهاء مدة عقد جديد تنبيه"},
+{law:"القانون المدني",art:"المادة 599",title:"التجديد الضمني",sum:"لو انتهى العقد وبقي المستأجر منتفعًا بالعين بعلم المؤجر ودون اعتراضه، اعتبر الإيجار متجددًا بشروطه الأولى لكن لمدة غير معينة وتسري عليه المادة 563.",txt:"إذا انتهى عقد الإيجار وبقى المستأجر منتفعاً بالعين المؤجرة بعلم المؤجر ودون اعتراض منه، اعتبر الإيجار قد تجدد بشروطه الأولى ولكن لمدة غير معينة.",kw:"تجديد ضمني بقاء بعد انتهاء سكوت مالك"},
+{law:"القانون المدني",art:"المادة 601",title:"وفاة المستأجر أو المؤجر",sum:"الإيجار لا ينتهي بموت المؤجر ولا المستأجر، لكن لورثة المستأجر طلب إنهاء العقد خلال 6 أشهر من الوفاة لو أعباؤه بقت أثقل من مواردهم أو جاوز حاجتهم، مع مراعاة مواعيد التنبيه.",txt:"لا ينتهي الإيجار بموت المؤجر ولا بموت المستأجر. ومع ذلك إذا مات المستأجر جاز لورثته أن يطلبوا إنهاء العقد إذا أثبتوا أن أعباء العقد أصبحت أثقل من أن تتحملها مواردهم، في مدة ستة أشهر على الأكثر من وقت موت المستأجر.",kw:"وفاة مات ورثة امتداد عقد موت"},
+{law:"قانون 136 لسنة 1981",art:"المادة 18 (ملخص)",title:"أسباب إخلاء الإيجار القديم",sum:"من أسباب الإخلاء: عدم دفع الأجرة بعد التنبيه، التأجير من الباطن أو التنازل دون إذن كتابي، استعمال المكان في غير الغرض أو بما يضر بالعقار، وهدم العقار أو إعادته. التفاصيل والشروط في نص المادة.",txt:"ملخص استرشادي لأسباب الإخلاء الواردة بالمادة 18 من قانون 136 لسنة 1981 — راجع النص الرسمي الكامل قبل أي إجراء.",kw:"اخلاء اسباب عدم دفع اجرة تأجير باطن تنازل ضرر قديم"},
+{law:"قانون 10 لسنة 2022",art:"ملخص القانون",title:"الأماكن المؤجرة لأشخاص اعتبارية لغير السكنى",sum:"ينظم إنهاء عقود الأماكن المؤجرة لأشخاص اعتبارية (شركات وجهات) لغير غرض السكنى بفترة انتقالية وزيادات في الأجرة — راجع نص القانون لحالتك.",txt:"ملخص استرشادي: قانون 10 لسنة 2022 بشأن إنهاء عقود إيجار الأماكن المؤجرة للأشخاص الاعتبارية لغير غرض السكنى.",kw:"شخص اعتباري شركة جهة غير سكني 2022"}
+];
+var EXAMPLES=["عقدي إيجار قديم سكني، الإيجار هيبقى كام؟","امتى ينتهي عقد الإيجار القديم؟","الشقة مقفولة بقالها أكتر من سنة، المالك يقدر يطرد المستأجر؟","عقد جديد مدته خلصت والمستأجر مش راضي يمشي، أعمل إيه؟","العقد مشاهرة من غير مدة، ينتهي إزاي؟","المستأجر مات، العقد بيكمل مع الورثة؟"];
+function norm(s){return (s||"").toLowerCase().replace(/[إأآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ً-ٟ]/g,"").replace(/[^؀-ۿ0-9a-z ]/g," ")}
+function score(q,d){
+  var words=norm(q).split(/\s+/).filter(function(w){return w.length>2});
+  var hay=norm(d.title+" "+d.sum+" "+d.kw+" "+d.law+" "+d.art);
+  var s=0;
+  words.forEach(function(w){ if(hay.indexOf(w)>-1) s+= (norm(d.kw).indexOf(w)>-1?3:1); });
+  return s;
+}
+function card(d,main){
+  return '<div class="card'+(main?' answer':'')+'"><h3>'+d.title+'</h3><div class="src">'+d.law+' — '+d.art+'</div><p class="sum">'+d.sum+'</p><div class="txt"><b>نص المادة:</b> '+d.txt+'</div></div>';
+}
+var lastAnswer="";
+function ask(){
+  var q=document.getElementById("q").value.trim();
+  var box=document.getElementById("result"), ans=document.getElementById("answer");
+  box.classList.remove("hidden");
+  if(!q){ans.innerHTML='<div class="none">اكتب سؤالك الأول، أو اختار مثال جاهز من فوق.</div>';return;}
+  var ranked=DATA.map(function(d){return{d:d,s:score(q,d)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+  if(!ranked.length){
+    ans.innerHTML='<div class="none"><b>لا يوجد نص كافٍ في قاعدة محاميك الحالية للإجابة عن سؤالك.</b><br>النسخة الأولى تغطي قوانين الإيجارات فقط (164 لسنة 2025، 4 لسنة 1996، ومواد القانون المدني). جرّب تصيغ السؤال بكلمات من العقد: إيجار قديم، أجرة، إخلاء، مدة، مشاهرة… أو راجع محاميًا مختصًا.</div>';
+    lastAnswer="";document.getElementById("copy").classList.add("hidden");return;
+  }
+  var html=card(ranked[0].d,true);
+  if(ranked.length>1){html+='<h2>مواد مرتبطة</h2>';for(var i=1;i<ranked.length;i++)html+=card(ranked[i].d,false);}
+  html+='<div class="none">تنبيه: دي مساعدة استرشادية من نصوص القانون، مش استشارة قانونية في حالتك. الوقائع والتواريخ ونوع العقد بيغيروا النتيجة — راجع محاميك قبل أي إجراء.</div>';
+  ans.innerHTML=html;
+  lastAnswer=ranked.map(function(x){return x.d.title+"\n"+x.d.law+" — "+x.d.art+"\n"+x.d.sum+"\nنص المادة: "+x.d.txt}).join("\n\n")+"\n\n— محاميك (مساعدة استرشادية لا تغني عن مراجعة محامٍ)";
+  document.getElementById("copy").classList.remove("hidden");
+  box.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("go").onclick=ask;
+document.getElementById("copy").onclick=function(){
+  if(!lastAnswer)return;
+  var t=document.createElement("textarea");t.value=lastAnswer;document.body.appendChild(t);t.select();
+  try{document.execCommand("copy");this.textContent="اتنسخت ✓";}catch(e){}
+  document.body.removeChild(t);
+};
+var chips=document.getElementById("chips");
+EXAMPLES.forEach(function(e){
+  var c=document.createElement("span");c.className="chip";c.textContent=e;
+  c.onclick=function(){document.getElementById("q").value=e;ask();};
+  chips.appendChild(c);
+});
+var lib=document.getElementById("library");
+DATA.forEach(function(d){
+  var div=document.createElement("div");div.className="card lib-item";
+  div.innerHTML="<h3>"+d.title+"</h3><div class='src'>"+d.law+" — "+d.art+"</div><p class='sum'>"+d.sum+"</p>";
+  div.onclick=function(){document.getElementById("q").value=d.title;ask();};
+  lib.appendChild(div);
+});
+</script>
+</body>
+</html>
