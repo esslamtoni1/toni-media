@@ -405,13 +405,12 @@ function ask(){
   var box=document.getElementById("result"), ans=document.getElementById("answer");
   box.classList.remove("hidden");
   if(!q){ans.innerHTML='<div class="none">اكتب سؤالك الأول، أو اختار مثال جاهز من فوق.</div>';return;}
-  var ranked=DATA.map(function(d){return{d:d,s:score(q,d)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,3);
+  var ranked=DATA.map(function(d){return{d:d,s:score(q,d)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,1);
   if(!ranked.length){
     ans.innerHTML='<div class="none"><b>لا يوجد نص كافٍ في قاعدة محاميك الحالية للإجابة عن سؤالك.</b><br>القاعدة الحالية تغطي الإيجارات وقانون العمل والأحوال الشخصية والجنائي والمدني والتأمينات والتجاري والضرائب. جرّب تصيغ السؤال بكلمات واضحة: فصل تعسفي، إجازة سنوية، استقالة، أوفر تايم، إيجار قديم، إخلاء… أو راجع محاميًا مختصًا.</div>';
     lastAnswer="";document.getElementById("copy").classList.add("hidden");return;
   }
   var html=card(ranked[0].d,true);
-  if(ranked.length>1){html+='<h2>مواد مرتبطة</h2>';for(var i=1;i<ranked.length;i++)html+=card(ranked[i].d,false);}
   html+='<div class="none">تنبيه: دي مساعدة استرشادية من نصوص القانون، مش استشارة قانونية في حالتك. الوقائع والتواريخ ونوع العقد بيغيروا النتيجة — راجع محاميك قبل أي إجراء.</div>';
   ans.innerHTML=html;
   lastAnswer=ranked.map(function(x){return x.d.title+"\n"+x.d.law+" — "+x.d.art+"\n"+x.d.sum+"\nنص المادة: "+x.d.txt}).join("\n\n")+"\n\n— محاميك (مساعدة استرشادية لا تغني عن مراجعة محامٍ)";
