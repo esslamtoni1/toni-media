@@ -397,7 +397,28 @@ function score(q,d){
 function card(d,main){
   var badge=d.type?'<span class="badge2">'+d.type+'</span> ':'';
   var src=d.src?'<div class="srclink"><a href="'+d.src+'" target="_blank" rel="noopener">رابط المصدر ↗</a></div>':'';
-  return '<div class="card'+(main?' answer':'')+'"><h3>'+badge+d.title+'</h3><div class="src">'+(d.cat||'إيجارات')+' · '+d.law+' — '+d.art+'</div><p class="sum">'+d.sum+'</p><div class="txt"><b>'+(d.type?'مبدأ الحكم:':((d.cat&&d.cat!=='إيجارات')?'ملخص النص:':'نص المادة:'))+'</b> '+d.txt+'</div>'+src+'</div>';
+  var txt=d.txt.replace(/^ملخص( استرشادي)?:\s*/,'');
+  var lbl=d.type?'مبدأ الحكم:':((d.cat&&d.cat!=='إيجارات')?(/^ملخص استرشادي:/.test(d.txt)?'ملخص استرشادي:':'ملخص النص:'):'نص المادة:');
+  return '<div class="card'+(main?' answer':'')+'"><h3>'+badge+d.title+'</h3><div class="src">'+(d.cat||'إيجارات')+' · '+d.law+' — '+d.art+'</div><p class="sum">'+d.sum+'</p><div class="txt"><b>'+lbl+'</b> '+txt+'</div>'+src+'</div>';
+}
+/* حكم نقض سابق مرتبط بالسؤال نفسه: يظهر فقط لو شارك السؤال كلمتين مميزتين على الأقل
+   في عنوانه/كلماته، ومن نفس تصنيف الإجابة أو مغطيًا أغلب كلمات السؤال — عشان ما يظهرش حكم من قانون تاني. */
+function cassationFor(q,main){
+  if(main.type==='حكم نقض')return null;
+  var STOP={'كام':1,'ايه':1,'ازاي':1,'امتي':1,'ليه':1,'قانون':1,'الماده':1,'ماده':1,'حكم':1,'نقض':1,'محكمه':1,'ايجار':1,'الايجار':1,'ايجارات':1,'قديم':1,'عمل':1,'جنائي':1,'مدني':1,'تجاري':1,'ضرائب':1,'تامينات':1,'اداري':1,'احوال':1,'شخصيه':1};
+  var qt=norm(q).split(/\s+/).filter(function(w,i,a){return w.length>2&&!STOP[w]&&a.indexOf(w)===i;});
+  if(qt.length<2)return null;
+  var best=null;
+  DATA.forEach(function(d){
+    if(d.type!=='حكم نقض'||d===main)return;
+    var hay=norm(d.title+' '+d.kw).split(/\s+/).filter(function(w){return w.length>2;});
+    var hits=qt.filter(function(w){return hay.some(function(h){return h.indexOf(w)>-1||w.indexOf(h)>-1;});}).length;
+    var sameCat=(d.cat||'إيجارات')===(main.cat||'إيجارات');
+    if(hits<2||(!sameCat&&hits<3&&hits/qt.length<0.5))return;
+    var s=score(q,d);
+    if(!best||hits>best.hits||(hits===best.hits&&s>best.s))best={d:d,hits:hits,s:s};
+  });
+  return best?best.d:null;
 }
 var lastAnswer="";
 function ask(){
@@ -411,9 +432,13 @@ function ask(){
     lastAnswer="";document.getElementById("copy").classList.add("hidden");return;
   }
   var html=card(ranked[0].d,true);
+  var cass=cassationFor(q,ranked[0].d);
+  if(cass)html+='<h2>حكم سابق من محكمة النقض</h2>'+card(cass,false);
   html+='<div class="none">تنبيه: دي مساعدة استرشادية من نصوص القانون، مش استشارة قانونية في حالتك. الوقائع والتواريخ ونوع العقد بيغيروا النتيجة — راجع محاميك قبل أي إجراء.</div>';
   ans.innerHTML=html;
-  lastAnswer=ranked.map(function(x){return x.d.title+"\n"+x.d.law+" — "+x.d.art+"\n"+x.d.sum+"\nنص المادة: "+x.d.txt}).join("\n\n")+"\n\n— محاميك (مساعدة استرشادية لا تغني عن مراجعة محامٍ)";
+  lastAnswer=ranked.map(function(x){return x.d.title+"\n"+x.d.law+" — "+x.d.art+"\n"+x.d.sum+"\nنص المادة: "+x.d.txt}).join("\n\n")
+    +(cass?"\n\nحكم سابق من محكمة النقض:\n"+cass.title+"\n"+cass.law+" — "+cass.art+"\n"+cass.sum+"\nمبدأ الحكم: "+cass.txt+(cass.src&&/^https?:/.test(cass.src)?"\nالمصدر: "+cass.src:""):"")
+    +"\n\n— محاميك (مساعدة استرشادية لا تغني عن مراجعة محامٍ)";
   document.getElementById("copy").classList.remove("hidden");
   box.scrollIntoView({behavior:"smooth"});
 }
