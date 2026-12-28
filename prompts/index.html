@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة البرومبتات العربية والإنجليزية — Toni Media</title>
+<meta name="description" content="مكتبة برومبتات مجانية جاهزة للنسخ: 3,850 برومبت عربي وإنجليزي في 51 مجالًا — تسويق، كتابة، برمجة، صور، فيديو، أعمال، دراسة والمزيد. شرح كل برومبت بالعربي، حتى البرومبتات الإنجليزية. انسخ، بدّل ما بين الأقواس [ ]، واستخدمه في أي أداة ذكاء اصطناعي.">
+<meta property="og:title" content="مكتبة البرومبتات العربية والإنجليزية — Toni Media">
+<meta property="og:description" content="3,850 برومبت جاهز للنسخ في 51 مجالًا، عربي وإنجليزي، وشرح كل برومبت بالعربي.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec;--bg-soft:#efe9dc;--surface:#ffffff;--ink:#12263f;--ink-soft:#43536a;
+  --line:#ddd3bf;--navy:#0b1d33;--navy-deep:#071426;--gold:#b8860b;--gold-bright:#d9a441;
+  --gold-soft:#f3e3bd;--shadow:0 10px 30px rgba(11,29,51,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#081426;--bg-soft:#0b1d33;--surface:#0e2440;--ink:#eef2f7;--ink-soft:#a9b8ca;
+  --line:#24405f;--gold:#e3b959;--gold-soft:#2a2110;--shadow:0 10px 30px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.signature{font-family:"Great Vibes",cursive;color:var(--gold-bright);direction:ltr;unicode-bidi:embed}
+header.nav{background:var(--navy);position:sticky;top:0;z-index:20}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px}
+.nav .signature{font-size:34px;text-decoration:none}
+.nav a.back{color:#f4f7fb;text-decoration:none;font-weight:600;padding:8px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.nav a.back:hover{color:var(--gold-bright);border-color:var(--gold-bright)}
+.hero{background:var(--navy-deep);color:#eef2f7;text-align:center;padding:44px 16px 36px}
+.hero .signature{font-size:clamp(48px,10vw,84px);line-height:1.2;display:block}
+.hero h1{margin:6px 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.5}
+.hero p{margin:0 auto;max-width:680px;color:#c8d4e4}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.stats div{background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);border-radius:14px;padding:10px 20px;min-width:130px}
+.stats b{display:block;font-size:24px;color:var(--gold-bright);line-height:1.4}
+.stats span{font-size:13.5px;color:#c8d4e4}
+main{padding:26px 0 60px}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:20px}
+.howto h2{margin:0 0 6px;font-size:19px;color:var(--gold)}
+.howto p{margin:0;color:var(--ink-soft)}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:20px}
+.controls label{font-weight:700;display:block;margin-bottom:6px}
+#search{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#search:focus{outline:2px solid var(--gold-bright);border-color:var(--gold-bright)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.row .lbl{font-weight:700}
+select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.lang-btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.lang-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:600}
+.lang-btn.active{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
+#status{margin:16px 2px 10px;font-weight:700;color:var(--gold);min-height:1.8em}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cat-card{text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);box-shadow:var(--shadow)}
+.cat-card:hover{border-color:var(--gold-bright)}
+.cat-card b{display:block;font-size:17px;line-height:1.6}
+.cat-card .en{display:block;direction:ltr;text-align:right;color:var(--ink-soft);font-size:13.5px}
+.cat-card .cnt{display:inline-block;margin-top:6px;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.badge{background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:1px 12px;font-size:12.5px;font-weight:700}
+.badge.lang{background:var(--navy);color:var(--gold-bright)}
+.card h3{margin:2px 0 10px;font-size:19px;line-height:1.6}
+.prompt-text{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font-size:16px}
+.prompt-text.ltr{direction:ltr;text-align:left}
+.use{color:var(--ink-soft);margin:10px 0 0}
+.use b{color:var(--gold)}
+.card .actions{margin-top:14px}
+.copy-btn{background:var(--gold-bright);color:#0b1d33;border:0;border-radius:999px;padding:10px 30px;font-weight:700;font-size:16px}
+.copy-btn:hover{filter:brightness(1.07)}
+.copy-btn.done{background:#1e7d46;color:#fff}
+.more-btn{display:block;margin:22px auto 0;background:var(--navy);color:var(--gold-bright);border:0;border-radius:999px;padding:12px 38px;font-weight:700;font-size:16px}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--ink-soft);background:var(--surface)}
+footer{background:var(--navy-deep);color:#93a5bb;text-align:center;padding:34px 16px 40px}
+footer .signature{font-size:46px;display:block;line-height:1.2}
+footer a{color:var(--gold-bright)}
+footer p{margin:8px 0 0;font-size:14px}
+@media (max-width:560px){.stats div{min-width:calc(50% - 6px);flex:1}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="signature" href="../" dir="ltr" lang="en">Toni Media</a>
+    <a class="back" href="../">← الرئيسية</a>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="signature" dir="ltr" lang="en">Toni Media</span>
+  <h1>مكتبة البرومبتات العربية والإنجليزية</h1>
+  <p>برومبتات جاهزة للنسخ في كل المجالات، عربي وإنجليزي، وشرح كل برومبت بالعربي — حتى البرومبتات الإنجليزية — عشان تبقى فاهم البرومبت بيعمل إيه قبل ما تنسخه.</p>
+  <div class="stats">
+    <div><b id="stat-cats">…</b><span>مجالًا</span></div>
+    <div><b id="stat-total">…</b><span>برومبت جاهز</span></div>
+    <div><b id="stat-visits">…</b><span>زيارة للمكتبة</span></div>
+    <div><b id="stat-copies">…</b><span>مرة اتنسخ برومبت</span></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="howto">
+    <h2>إزاي تستخدم المكتبة؟</h2>
+    <p>اختار المجال أو ابحث بكلمة، دوس «نسخ»، والصق البرومبت في أداة الذكاء الاصطناعي اللي بتستخدمها، وبدّل اللي بين الأقواس [ ] بمعلوماتك الحقيقية. كل ما كنت محدد أكتر، النتيجة أحسن. وراجع أي ناتج قبل النشر أو الإرسال، خصوصًا الأرقام والحقائق.</p>
+  </div>
+
+  <div class="controls">
+    <label for="search">ابحث في كل البرومبتات</label>
+    <input id="search" type="search" placeholder="اكتب كلمة للبحث… مثال: تسويق، صورة، مقابلة عمل" autocomplete="off">
+    <div class="row">
+      <span class="lbl">المجال:</span>
+      <select id="cat-select" aria-label="اختيار المجال">
+        <option value="">كل المجالات (تصفح)</option>
+      </select>
+    </div>
+    <div class="row">
+      <span class="lbl">اللغة:</span>
+      <div class="lang-btns" role="group" aria-label="فلتر اللغة">
+        <button type="button" class="lang-btn active" data-lang="all">الكل</button>
+        <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="status" aria-live="polite">جاري تحميل المجالات…</p>
+  <div id="results"></div>
+  <button type="button" id="more" class="more-btn" hidden>عرض المزيد</button>
+</main>
+
+<footer>
+  <span class="signature" dir="ltr" lang="en">Toni Media</span>
+  <p><a href="../">الرجوع للصفحة الرئيسية</a></p>
+  <p>مكتبة البرومبتات العربية والإنجليزية — برومبتات جاهزة للنسخ في 51 مجالًا</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'toni-media-esslamtoni1';
+  var PAGE = 60; // max cards rendered at a time (weak phones)
+  var categories = [];        // from data/index.json
+  var cache = {};             // slug -> category data
+  var allLoaded = false, allLoading = null;
+  var lang = 'all';
+  var view = { mode: 'cats', slug: '', query: '', items: [], shown: 0 };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var statusEl = $('status'), resultsEl = $('results'), moreBtn = $('more');
+  var searchEl = $('search'), selectEl = $('cat-select');
+
+  function fmt(v) { return Number(v || 0).toLocaleString('ar-EG'); }
+
+  /* ---------- counters (Abacus, same namespace as the site) ---------- */
+  function counter(action, key, cb) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', 'https://abacus.jasoncameron.dev/' + action + '/' + NS + '/' + key, true);
+      x.onreadystatechange = function () {
+        if (x.readyState === 4) {
+          var v = null;
+          try { var j = JSON.parse(x.responseText); if (j && j.value != null) v = j.value; } catch (e) {}
+          if (cb) cb(v);
+        }
+      };
+      x.send();
+    } catch (e) { if (cb) cb(null); }
+  }
+  counter('hit', 'prompts-visits', function (v) { $('stat-visits').textContent = v == null ? '—' : fmt(v); });
+  counter('get', 'prompts-copies', function (v) { $('stat-copies').textContent = v == null ? '—' : fmt(v); });
+
+  /* ---------- data loading (on demand, relative fetch) ---------- */
+  function fetchJSON(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+  function loadCategory(slug) {
+    if (cache[slug]) return Promise.resolve(cache[slug]);
+    return fetchJSON('data/' + slug + '.json').then(function (d) { cache[slug] = d; return d; });
+  }
+  function loadAll() {
+    if (allLoaded) return Promise.resolve();
+    if (allLoading) return allLoading;
+    var slugs = categories.map(function (c) { return c.slug; });
+    var i = 0;
+    function batch() {
+      var slice = slugs.slice(i, i + 8); i += 8;
+      if (!slice.length) { allLoaded = true; return Promise.resolve(); }
+      return Promise.all(slice.map(loadCategory)).then(batch);
+    }
+    allLoading = batch();
+    return allLoading;
+  }
+
+  /* ---------- rendering (DOM textContent only: data is never injected as HTML) ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function promptCard(item) {
+    var card = el('article', 'card');
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', 'badge', item.catAr));
+    meta.appendChild(el('span', 'badge lang', item.lang === 'ar' ? 'عربي' : 'English'));
+    card.appendChild(meta);
+    var h = el('h3', null, item.t);
+    if (item.lang === 'en') { h.setAttribute('dir', 'ltr'); h.style.textAlign = 'left'; }
+    card.appendChild(h);
+    var box = el('div', 'prompt-text' + (item.lang === 'en' ? ' ltr' : ''), item.p);
+    card.appendChild(box);
+    var use = el('p', 'use');
+    use.appendChild(el('b', null, item.lang === 'en' ? 'الشرح: ' : 'الاستخدام: '));
+    use.appendChild(document.createTextNode(item.u));
+    card.appendChild(use);
+    var actions = el('div', 'actions');
+    var btn = el('button', 'copy-btn', 'نسخ البرومبت');
+    btn.type = 'button';
+    btn.addEventListener('click', function () { copyPrompt(item.p, btn); });
+    actions.appendChild(btn);
+    card.appendChild(actions);
+    return card;
+  }
+  function renderItems() {
+    resultsEl.textContent = '';
+    var frag = document.createDocumentFragment();
+    var end = Math.min(view.shown, view.items.length);
+    for (var i = 0; i < end; i++) frag.appendChild(promptCard(view.items[i]));
+    if (!view.items.length) frag.appendChild(el('div', 'empty', 'مفيش نتائج مطابقة. جرّب كلمة تانية أو غيّر فلتر اللغة.'));
+    resultsEl.appendChild(frag);
+    moreBtn.hidden = view.shown >= view.items.length;
+  }
+  function setItems(items, statusText) {
+    view.items = items;
+    view.shown = Math.min(PAGE, items.length);
+    statusEl.textContent = statusText;
+    renderItems();
+  }
+  function itemsFrom(catData) {
+    var out = [];
+    if (lang !== 'en') catData.prompts_ar.forEach(function (p) { out.push({ lang: 'ar', catAr: catData.ar, t: p.t, p: p.p, u: p.u }); });
+    if (lang !== 'ar') catData.prompts_en.forEach(function (p) { out.push({ lang: 'en', catAr: catData.ar, t: p.t, p: p.p, u: p.u }); });
+    return out;
+  }
+
+  function showCategories() {
+    view.mode = 'cats'; view.slug = ''; view.query = '';
+    statusEl.textContent = 'اختار مجال من الـ' + fmt(categories.length) + ' مجال، أو ابحث فوق في كل البرومبتات:';
+    resultsEl.textContent = '';
+    moreBtn.hidden = true;
+    var grid = el('div', 'cats');
+    categories.forEach(function (c) {
+      var b = el('button', 'cat-card');
+      b.type = 'button';
+      b.appendChild(el('b', null, c.ar));
+      var en = el('span', 'en', c.en); en.setAttribute('lang', 'en');
+      b.appendChild(en);
+      var cnt = lang === 'ar' ? c.count_ar : lang === 'en' ? c.count_en : c.count;
+      b.appendChild(el('span', 'cnt', fmt(cnt) + ' برومبت'));
+      b.addEventListener('click', function () { selectEl.value = c.slug; showCategory(c.slug); });
+      grid.appendChild(b);
+    });
+    resultsEl.appendChild(grid);
+  }
+
+  function showCategory(slug) {
+    var meta = null;
+    categories.forEach(function (c) { if (c.slug === slug) meta = c; });
+    view.mode = 'cat'; view.slug = slug; view.query = '';
+    statusEl.textContent = 'جاري تحميل مجال «' + (meta ? meta.ar : slug) + '»…';
+    loadCategory(slug).then(function (d) {
+      if (view.mode !== 'cat' || view.slug !== slug) return;
+      var items = itemsFrom(d);
+      setItems(items, 'مجال «' + d.ar + '» — ' + fmt(items.length) + ' برومبت' +
+        (lang === 'ar' ? ' عربي' : lang === 'en' ? ' إنجليزي' : ' (عربي وإنجليزي)') + ':');
+    }).catch(function () {
+      statusEl.textContent = 'حصلت مشكلة في تحميل المجال. اتأكد من النت وجرّب تاني.';
+    });
+  }
+
+  function normalize(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[ً-ٰٟ]/g, '')
+      .replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+  }
+  function runSearch(q) {
+    view.mode = 'search'; view.query = q;
+    statusEl.textContent = 'جاري البحث في كل البرومبتات…';
+    loadAll().then(function () {
+      if (view.mode !== 'search' || view.query !== q) return;
+      var nq = normalize(q);
+      var out = [];
+      categories.forEach(function (c) {
+        var d = cache[c.slug]; if (!d) return;
+        itemsFrom(d).forEach(function (it) {
+          if (normalize(it.t).indexOf(nq) !== -1 || normalize(it.p).indexOf(nq) !== -1 ||
+              normalize(it.u).indexOf(nq) !== -1 || normalize(it.catAr).indexOf(nq) !== -1) out.push(it);
+        });
+      });
+      setItems(out, 'نتائج البحث عن «' + q + '»: ' + fmt(out.length) + ' برومبت' +
+        (out.length > PAGE ? ' (بيتعرض أول ' + fmt(PAGE) + '، دوس «عرض المزيد» للباقي)' : '') + ':');
+    }).catch(function () {
+      statusEl.textContent = 'حصلت مشكلة أثناء البحث. اتأكد من النت وجرّب تاني.';
+    });
+  }
+
+  /* ---------- copy ---------- */
+  function copyPrompt(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = 'تم النسخ ✓';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1800);
+      counter('hit', 'prompts-copies', function (v) {
+        if (v != null) $('stat-copies').textContent = fmt(v);
+      });
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done();
+      else { btn.textContent = 'انسخ يدويًا من النص فوق'; setTimeout(function () { btn.textContent = 'نسخ البرومبت'; }, 2200); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  /* ---------- events ---------- */
+  var debounce = null;
+  searchEl.addEventListener('input', function () {
+    clearTimeout(debounce);
+    var q = searchEl.value.trim();
+    debounce = setTimeout(function () {
+      if (q.length >= 2) { selectEl.value = ''; runSearch(q); }
+      else if (view.mode === 'search') showCategories();
+    }, 350);
+  });
+  selectEl.addEventListener('change', function () {
+    searchEl.value = '';
+    if (selectEl.value) showCategory(selectEl.value);
+    else showCategories();
+  });
+  var langBtns = document.querySelectorAll('.lang-btn');
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      langBtns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      lang = b.getAttribute('data-lang');
+      if (view.mode === 'cat') showCategory(view.slug);
+      else if (view.mode === 'search') runSearch(view.query);
+      else showCategories();
+    });
+  });
+  moreBtn.addEventListener('click', function () {
+    view.shown = Math.min(view.shown + PAGE, view.items.length);
+    statusEl.textContent = 'بيعرض ' + fmt(view.shown) + ' من ' + fmt(view.items.length) + ' برومبت:';
+    renderItems();
+  });
+
+  /* ---------- init ---------- */
+  fetchJSON('data/index.json').then(function (idx) {
+    categories = idx.categories;
+    $('stat-cats').textContent = fmt(idx.total_categories);
+    $('stat-total').textContent = fmt(idx.total_prompts);
+    categories.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.slug;
+      o.textContent = c.ar + ' (' + fmt(c.count) + ')';
+      selectEl.appendChild(o);
+    });
+    showCategories();
+  }).catch(function () {
+    statusEl.textContent = 'حصلت مشكلة في تحميل المكتبة. اتأكد من النت وحدّث الصفحة.';
+  });
+})();
+</script>
+</body>
+</html>
