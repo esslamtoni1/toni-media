@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /mohamik/
+
+Sitemap: https://esslamtoni1.github.io/toni-media/sitemap.xml
