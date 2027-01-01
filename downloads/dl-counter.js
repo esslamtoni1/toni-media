@@ -101,3 +101,40 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* TM STUDIOS identity for subject pages (2027-01-01): navy #0B234F / gold #C9A44A.
+   Applied via this shared file so all 153 subject pages update in one publish. */
+(function () {
+  function apply() {
+    if (!document.getElementById('tm-studios-identity-v2')) {
+      var st = document.createElement('style');
+      st.id = 'tm-studios-identity-v2';
+      st.textContent =
+        'body{background:#fbfcfe!important;color:#16283f!important}' +
+        'h1,h2{color:#0B234F!important}' +
+        '.card{background:#fff!important;border:1px solid #e3e9f2!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(11,35,79,.08)!important}' +
+        '.btn{background:#C9A44A!important;color:#0B234F!important;font-weight:700}' +
+        '.btn2{background:#0B234F!important;color:#fff!important}' +
+        'a{color:#0B234F}' +
+        '.signature,.sig{font-family:"Great Vibes",cursive!important;color:#C9A44A!important;direction:ltr!important}' +
+        '.tm-topbar{background:#0B234F;color:#fff;border-bottom:3px solid #C9A44A;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:Cairo,Tahoma,Arial,sans-serif}' +
+        '.tm-topbar .signature{font-size:36px;line-height:1;color:#e8c97a!important}' +
+        '.tm-topbar a{color:#e8c97a!important;font-weight:700;text-decoration:none}';
+      document.head.appendChild(st);
+    }
+    var sigs = document.querySelectorAll('.sig,.signature');
+    for (var i = 0; i < sigs.length; i++) {
+      if (/^\s*(Toni Media|Tm Studios)\s*$/.test(sigs[i].textContent)) sigs[i].textContent = 'TM STUDIOS';
+    }
+    var slug = (location.pathname.split('/').pop() || '');
+    if (/^grade/.test(slug) && !document.querySelector('.tm-topbar')) {
+      var bar = document.createElement('div');
+      bar.className = 'tm-topbar';
+      bar.innerHTML = '<span class="signature" dir="ltr" lang="en">TM STUDIOS</span>' +
+        '<span>ملخصات وامتحانات مجانية</span><a href="./">كل التحميلات</a>';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
