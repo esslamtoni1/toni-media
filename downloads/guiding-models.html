@@ -91,13 +91,30 @@ footer .signature,footer .sig{color:#C9A44A!important;font-size:40px!important;l
 <div class="card"><p>نماذج تالتة ثانوي عام وثانية بكالوريا الوزارة هتطرحها في يناير 2027 (5 نماذج لكل مادة بالإجابات). هنضيفها هنا أول ما تنزل رسميًا. أي ملفات متداولة دلوقتي باسم نماذج 2027 مش رسمية.</p>
 <p>المصدر الرسمي: <a href="https://ellibrary.moe.gov.eg/InclusiveModels/">المكتبة الإلكترونية للوزارة — النماذج الاسترشادية لطلاب الدمج</a></p></div>
 <div class="sig">TM STUDIOS</div></div>
-<!-- tm-fixed-header-v1: logo + header fixed on every page/tab (2027-01-01) -->
-<style id="tm-fixed-header-v1">
-html,body{overflow-x:clip!important}
+<!-- tm-fixed-header-v2: compact sticky header, mobile one-row nav (2027-01-01 fix); was v1 logo + header fixed on every page/tab (2027-01-01) -->
+<style id="tm-fixed-header-v2">
+html{scroll-padding-top:84px}
 body>header,header.nav,header.site-header,.tm-topbar{position:sticky!important;top:0!important;z-index:1000!important;box-shadow:0 8px 24px rgba(11,35,79,.18)}
 #mainNav{position:sticky!important;top:var(--tm-head-h,0px)!important;z-index:999!important}
 header.tm-compact{padding-top:6px!important;padding-bottom:6px!important}
 header.tm-compact h1,header.tm-compact .sub{display:none!important}
+img{max-width:100%}
+@media (max-width:760px){
+html{scroll-padding-top:66px}
+body>header{padding-top:6px!important;padding-bottom:6px!important}
+header .wrap,header .nav-inner{display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap!important;min-height:48px}
+header .signature{font-size:26px!important;line-height:1.1;white-space:nowrap;flex:0 0 auto}
+header nav{display:flex;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px}
+header nav::-webkit-scrollbar{display:none}
+header nav a{white-space:nowrap!important;padding:8px 9px!important;margin:0!important;font-size:14px!important;min-height:36px;display:inline-flex;align-items:center}
+header a.back{white-space:nowrap;padding:7px 11px!important;font-size:14px}
+.tm-topbar{flex-wrap:nowrap!important;padding:8px 12px!important;gap:8px!important}
+.tm-topbar .signature{font-size:26px!important;line-height:1.1;white-space:nowrap;flex:0 0 auto}
+.tm-topbar span{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-topbar a{white-space:nowrap;font-size:14px;flex:0 0 auto}
+.hero-content{padding:44px 16px 40px!important}
+.hero .signature{font-size:clamp(48px,14vw,64px)!important}
+}
 </style>
 <script>
 (function(){var h=document.querySelector('body>header,header.nav,header.site-header,.tm-topbar');if(!h)return;

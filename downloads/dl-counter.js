@@ -119,7 +119,13 @@
         '.signature,.sig{font-family:"Great Vibes",cursive!important;color:#C9A44A!important;direction:ltr!important}' +
         '.tm-topbar{position:sticky;top:0;z-index:1000;box-shadow:0 8px 24px rgba(11,35,79,.18);background:#0B234F;color:#fff;border-bottom:3px solid #C9A44A;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:Cairo,Tahoma,Arial,sans-serif}' +
         '.tm-topbar .signature{font-size:36px;line-height:1;color:#e8c97a!important}' +
-        '.tm-topbar a{color:#e8c97a!important;font-weight:700;text-decoration:none}';
+        '.tm-topbar a{color:#e8c97a!important;font-weight:700;text-decoration:none}' +
+        'html{scroll-padding-top:84px}img{max-width:100%}' +
+        '@media (max-width:760px){html{scroll-padding-top:66px}' +
+        '.tm-topbar{flex-wrap:nowrap!important;padding:8px 12px!important;gap:8px!important}' +
+        '.tm-topbar .signature{font-size:26px!important;line-height:1.1;white-space:nowrap;flex:0 0 auto}' +
+        '.tm-topbar span{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '.tm-topbar a{white-space:nowrap;font-size:14px;flex:0 0 auto}}';
       document.head.appendChild(st);
     }
     var sigs = document.querySelectorAll('.sig,.signature');
