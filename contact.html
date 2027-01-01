@@ -85,4 +85,21 @@ footer .signature,footer .sig{color:#C9A44A!important;font-size:40px!important;l
 <footer><span class="signature" dir="ltr" lang="en">TM STUDIOS</span>
 <p>© 2026 <span dir="ltr" lang="en">Toni Media</span> — جميع الحقوق محفوظة</p>
 <p><a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">اتصل بنا</a></p></footer>
+
+<!-- tm-fixed-header-v1: logo + header fixed on every page/tab (2027-01-01) -->
+<style id="tm-fixed-header-v1">
+html,body{overflow-x:clip!important}
+body>header,header.nav,header.site-header,.tm-topbar{position:sticky!important;top:0!important;z-index:1000!important;box-shadow:0 8px 24px rgba(11,35,79,.18)}
+#mainNav{position:sticky!important;top:var(--tm-head-h,0px)!important;z-index:999!important}
+header.tm-compact{padding-top:6px!important;padding-bottom:6px!important}
+header.tm-compact h1,header.tm-compact .sub{display:none!important}
+</style>
+<script>
+(function(){var h=document.querySelector('body>header,header.nav,header.site-header,.tm-topbar');if(!h)return;
+function sync(){document.documentElement.style.setProperty('--tm-head-h',h.offsetHeight+'px');}
+var nav=document.getElementById('mainNav');
+function onScroll(){if(nav){h.classList.toggle('tm-compact',window.scrollY>10);}sync();}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',sync);sync();})();
+</script>
 </body></html>
